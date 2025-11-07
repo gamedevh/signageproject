@@ -4,31 +4,51 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vintage Fitness Signage</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
 <style>
   /* --- Global Layout --- */
-  body {
+  html, body {
     margin: 0;
+    padding: 0;
+    height: 100%;
     overflow: hidden;
+    background: #000;
+    color: #fff;
     font-family: 'Poppins', sans-serif;
-    background-color: #000;
-    color: white;
   }
 
-  /* --- Gym Title --- */
+  /* --- Auto Scaling for TVs --- */
+  body {
+    transform-origin: 0 0;
+  }
+
+  @media (orientation: landscape) {
+    body {
+      transform: scale(calc(min(100vw / 1920, 100vh / 1080)));
+      width: 1920px;
+      height: 1080px;
+    }
+  }
+
+  /* --- Gym Name --- */
   #gym-name {
     position: absolute;
-    top: 30px;
+    top: 40px;
     width: 100%;
     text-align: center;
-    font-size: 64px;
-    font-weight: 900;
-    letter-spacing: 4px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 100px;
+    letter-spacing: 5px;
     text-transform: uppercase;
     background: linear-gradient(90deg, #ff416c, #ff4b2b, #ffc837, #48c6ef, #6f86d6);
     background-size: 400% 400%;
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradientMove 8s ease infinite;
+    text-shadow: 0 0 30px rgba(255,255,255,0.3);
   }
 
   @keyframes gradientMove {
@@ -37,27 +57,22 @@
     100% {background-position: 0% 50%;}
   }
 
-  /* --- Slideshow Container --- */
+  /* --- Slideshow --- */
   #slideshow {
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     z-index: -1;
-    overflow: hidden;
   }
 
   .slide {
     position: absolute;
-    width: 100%;
-    height: 100%;
+    width: 100%; height: 100%;
     background-position: center;
     background-size: cover;
     opacity: 0;
     transition: opacity 2s ease-in-out;
   }
-
   .active {
     opacity: 1;
   }
@@ -67,16 +82,17 @@
     position: absolute;
     bottom: 0;
     width: 100%;
+    height: 70px;
     background: linear-gradient(90deg, #ff4b2b, #ff416c);
-    height: 60px;
-    overflow: hidden;
     display: flex;
     align-items: center;
+    overflow: hidden;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.7);
   }
 
   #scroll-text {
     white-space: nowrap;
-    font-size: 30px;
+    font-size: 36px;
     font-weight: 700;
     animation: scrollLeft 15s linear infinite;
   }
@@ -86,55 +102,60 @@
     100% { transform: translateX(-100%); }
   }
 
-  /* --- Time & Date --- */
+  /* --- Date & Time Bubble --- */
   #datetime {
     position: absolute;
-    bottom: 80px;
-    right: 40px;
-    font-size: 28px;
-    text-align: right;
+    bottom: 100px;
+    right: 60px;
+    font-size: 30px;
+    font-weight: 600;
+    text-align: center;
     color: #fff;
     background: rgba(0,0,0,0.5);
-    padding: 10px 20px;
-    border-radius: 10px;
+    backdrop-filter: blur(8px);
+    padding: 20px 30px;
+    border-radius: 50px;
+    box-shadow: 0 0 20px rgba(255, 75, 43, 0.6), 0 0 40px rgba(72, 198, 239, 0.3);
+    border: 2px solid rgba(255,255,255,0.2);
   }
 
 </style>
 </head>
 <body>
 
+<!-- Title -->
 <div id="gym-name">Vintage Fitness</div>
 
-<!-- Slideshow Section -->
+<!-- Slideshow -->
 <div id="slideshow">
-  <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=80');"></div>
-  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1400&q=80');"></div>
-  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1594737625785-cfba5c70d0c1?auto=format&fit=crop&w=1400&q=80');"></div>
-  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1599058917212-d750089bc07a?auto=format&fit=crop&w=1400&q=80');"></div>
-  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1400&q=80');"></div>
+  <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1594737625785-cfba5c70d0c1?auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1599058917212-d750089bc07a?auto=format&fit=crop&w=1920&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1920&q=80');"></div>
 </div>
 
-<!-- Time and Date -->
+<!-- Date & Time -->
 <div id="datetime"></div>
 
-<!-- Bottom Banner -->
+<!-- Banner -->
 <div id="scroll-banner">
-  <div id="scroll-text">🏋️ Welcome to Vintage Fitness — Push Harder, Go Stronger, Feel Better! 💪</div>
+  <div id="scroll-text">💪 Welcome to Vintage Fitness — Push Harder • Go Stronger • Feel Better • Train Vintage Style 🏋️‍♂️</div>
 </div>
 
 <script>
-  // --- Time & Date Update ---
+  // --- Time & Date ---
   function updateDateTime() {
     const now = new Date();
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const date = now.toLocaleDateString(undefined, options);
-    const time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const dateOptions = { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' };
+    const date = now.toLocaleDateString(undefined, dateOptions);
+    const time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit' });
     document.getElementById("datetime").innerHTML = `${date}<br>${time}`;
   }
   setInterval(updateDateTime, 1000);
   updateDateTime();
 
-  // --- Slideshow Logic ---
+  // --- Slideshow ---
   const slides = document.querySelectorAll('.slide');
   let currentSlide = 0;
 
@@ -143,7 +164,17 @@
     currentSlide = (currentSlide + 1) % slides.length;
     slides[currentSlide].classList.add('active');
   }
-  setInterval(nextSlide, 6000); // Change every 6 seconds
+  setInterval(nextSlide, 7000); // every 7 seconds
+
+  // --- Auto fullscreen scaling for TVs ---
+  function fitToScreen() {
+    const scaleX = window.innerWidth / 1920;
+    const scaleY = window.innerHeight / 1080;
+    const scale = Math.min(scaleX, scaleY);
+    document.body.style.transform = `scale(${scale})`;
+  }
+  window.addEventListener('resize', fitToScreen);
+  window.addEventListener('load', fitToScreen);
 </script>
 
 </body>
