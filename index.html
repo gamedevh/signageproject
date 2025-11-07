@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vintage Fitness Signage</title>
+<style>
+  /* --- Global Layout --- */
+  body {
+    margin: 0;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background-color: #000;
+    color: white;
+  }
+
+  /* --- Gym Title --- */
+  #gym-name {
+    position: absolute;
+    top: 30px;
+    width: 100%;
+    text-align: center;
+    font-size: 64px;
+    font-weight: 900;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    background: linear-gradient(90deg, #ff416c, #ff4b2b, #ffc837, #48c6ef, #6f86d6);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 8s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  /* --- Slideshow Container --- */
+  #slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    transition: opacity 2s ease-in-out;
+  }
+
+  .active {
+    opacity: 1;
+  }
+
+  /* --- Bottom Scrolling Banner --- */
+  #scroll-banner {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: linear-gradient(90deg, #ff4b2b, #ff416c);
+    height: 60px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+  }
+
+  #scroll-text {
+    white-space: nowrap;
+    font-size: 30px;
+    font-weight: 700;
+    animation: scrollLeft 15s linear infinite;
+  }
+
+  @keyframes scrollLeft {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* --- Time & Date --- */
+  #datetime {
+    position: absolute;
+    bottom: 80px;
+    right: 40px;
+    font-size: 28px;
+    text-align: right;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 10px;
+  }
+
+</style>
+</head>
+<body>
+
+<div id="gym-name">Vintage Fitness</div>
+
+<!-- Slideshow Section -->
+<div id="slideshow">
+  <div class="slide active" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=1400&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1554284126-aa88f22d8b74?auto=format&fit=crop&w=1400&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1594737625785-cfba5c70d0c1?auto=format&fit=crop&w=1400&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1599058917212-d750089bc07a?auto=format&fit=crop&w=1400&q=80');"></div>
+  <div class="slide" style="background-image: url('https://images.unsplash.com/photo-1605296867304-46d5465a13f1?auto=format&fit=crop&w=1400&q=80');"></div>
+</div>
+
+<!-- Time and Date -->
+<div id="datetime"></div>
+
+<!-- Bottom Banner -->
+<div id="scroll-banner">
+  <div id="scroll-text">🏋️ Welcome to Vintage Fitness — Push Harder, Go Stronger, Feel Better! 💪</div>
+</div>
+
+<script>
+  // --- Time & Date Update ---
+  function updateDateTime() {
+    const now = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    const date = now.toLocaleDateString(undefined, options);
+    const time = now.toLocaleTimeString(undefined, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    document.getElementById("datetime").innerHTML = `${date}<br>${time}`;
+  }
+  setInterval(updateDateTime, 1000);
+  updateDateTime();
+
+  // --- Slideshow Logic ---
+  const slides = document.querySelectorAll('.slide');
+  let currentSlide = 0;
+
+  function nextSlide() {
+    slides[currentSlide].classList.remove('active');
+    currentSlide = (currentSlide + 1) % slides.length;
+    slides[currentSlide].classList.add('active');
+  }
+  setInterval(nextSlide, 6000); // Change every 6 seconds
+</script>
+
+</body>
+</html>
